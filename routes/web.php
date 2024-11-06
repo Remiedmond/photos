@@ -17,3 +17,11 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
+
+Route::fallback(function() {
+    return view('404'); // la vue 404.blade.php
+});
+
+Route::get('/contact', [Photoscontroller::class, 'Contact']);
+Route::get('/apropos', [FirstController::class, 'apropos']);
