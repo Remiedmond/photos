@@ -13,5 +13,6 @@ Route::fallback(function() {
 });
 
 Route::get('/contact', [Photoscontroller::class, 'Contact']);
+Route::get('/photos', [Photoscontroller::class, 'photos']);
 Route::get('/apropos', [Photoscontroller::class, 'apropos']);
 Route::get("/", [Photoscontroller::class, 'index']);
