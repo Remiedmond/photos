@@ -6,21 +6,27 @@ body {
     padding: 50px;
 }
 /*Mise en page de la barre de navigation*/
-.container {
+.navigation {
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     display: inline-block;
 }
 /*Mise en page bouton accueil*/
-#accueil {
+#navaaccueil {
     text-decoration: none;
     font-weight: bolder;
     color: #caaec8;
 }
-#accueil:hover {
+#navaaccueil:hover {
     color: #393539;
-    opacity: 75%;
+    opacity: 65%;
+}
+
+#accueil {
+    border : solid 4px;
+    border-radius: 25px;
+    padding: 10px;
 }
 
 h1 {
