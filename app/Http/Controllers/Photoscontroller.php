@@ -17,6 +17,11 @@ class Photoscontroller extends Controller
     
     }
 
+    function photos(){
+        $photos = DB::SELECT("SELECT * FROM photos");
+        return view("photos", ["photos" => $photos]);
+    }
+
     function contact(){
         return view('contact');
     
