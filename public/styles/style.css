@@ -13,14 +13,9 @@ body {
     display: inline-block;
 }
 /*Mise en page bouton accueil*/
-p {
-    font-size: 20px;
-    color: #666;
-}
-
-a {
+#accueil {
     text-decoration: none;
-    font-weight: bold;
+    font-weight: bolder;
 }
 
 h1 {
