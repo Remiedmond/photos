@@ -3,12 +3,11 @@
 <DOCTYPE html>
      <html>
           <body>
-          <h1> Liste des Albums</h1> 
-<ul>
+          <h1> Les albums des photos</h1> 
+
 @foreach($albums as $album)
-<li><a href="/albums/{{ $album->id}}">{{$album->titre}} </br> </a></li>
+<a href="/albums/{{ $album->id}}">{{$album->titre}} </br> 
 @endforeach
-</ul>
 </body>
 </html>
    
