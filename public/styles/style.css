@@ -1,28 +1,31 @@
+/*Mise en page du coprs de la page*/
 body {
     background-color: #f0f0f0;
     font-family: 'Arial', sans-serif;
     text-align: center;
     padding: 50px;
 }
+/*Mise en page de la barre de navigation*/
 .container {
-    background-color: #fff;
-    padding: 30px;
+    padding: 20px;
     border-radius: 10px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     display: inline-block;
 }
-h1 {
-    font-size: 50px;
-    color: #333;
-}
+/*Mise en page bouton accueil*/
 p {
     font-size: 20px;
     color: #666;
 }
+
 a {
-    color: #007BFF;
     text-decoration: none;
     font-weight: bold;
+}
+
+h1 {
+    font-size: 50px;
+    color: #333;
 }
 
 .acteurs {
