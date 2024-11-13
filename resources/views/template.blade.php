@@ -9,6 +9,7 @@
 	<body>
 	<nav class="container">
         <a id='accueil' href="/"><p> Accueil<i class='bx bx-home'alt="Accueil"></i></p></a>
+        <a id='accueil' href="/photos"><p> Toutes les photos</i></p></a>
 </nav>
     
     <main>
