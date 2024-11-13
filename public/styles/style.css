@@ -16,6 +16,11 @@ body {
 #accueil {
     text-decoration: none;
     font-weight: bolder;
+    color: #caaec8;
+}
+#accueil:hover {
+    color: #393539;
+    opacity: 75%;
 }
 
 h1 {
