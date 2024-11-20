@@ -6,13 +6,20 @@ body {
     padding: 50px;
 }
 /*Mise en page de la barre de navigation*/
-.navigation {
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    display: inline-block;
+
+#navalogo {
+    text-decoration: none;
+    font-weight: light;
+    color: #e94200;
+    margin-right: 3%;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-weight: bolder;
 }
-/*Mise en page bouton accueil*/
+
+#navalogo:hover {
+    color: #210b5f;
+}
+
 #navaaccueil {
     text-decoration: none;
     font-weight: bolder;

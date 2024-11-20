@@ -9,6 +9,8 @@
 	</head>
 	<body>
 	<nav class="navigation">
+        <a id="navalogo" href="/"><p id="logo"> MMI Création 2024</p></a>
+        <p id="barre"> | </p>
         <a id='navaaccueil' href="/"><p id='accueil'> Accueil </p></a>
         <p id="barre"> | </p>
         <a id='navasection' href="/photos"><p id="photos"> Toutes les photos </i></p></a>
