@@ -16,18 +16,17 @@ body {
 #navaaccueil {
     text-decoration: none;
     font-weight: bolder;
-    color: #caaec8;
+    color: #210b5f;
     margin-right: 3%;
 }
 #navaaccueil:hover {
-    color: #393539;
+    color: #e94200;
     opacity: 65%;
 }
 
-#accueil {
-    border : solid 4px;
-    border-radius: 25px;
-    padding: 10px;
+#barre {
+    margin-right: 3%;
+    color: #e94200;
 }
 
 .navigation {
@@ -38,20 +37,15 @@ body {
 #navasection {
     text-decoration: none;
     font-weight: bolder;
-    color: #caaec8;
+    color: #210b5f;
     margin-right: 3%;
 }
 
 #navasection:hover {
-    color: #393539;
+    color: #e94200;
     opacity: 65%;
 }
 
-#photos {
-    border : solid 4px;
-    border-radius: 25px;
-    padding: 10px;
-}
 
 h1 {
     font-size: 50px;

@@ -9,8 +9,9 @@
 	</head>
 	<body>
 	<nav class="navigation">
-        <a id='navaaccueil' href="/"><p id='accueil'> Accueil<i class='bx bx-home'alt="Accueil"></i></p></a>
-        <a id='navasection' href="/photos"><p id="photos"> Toutes les photos</i></p></a>
+        <a id='navaaccueil' href="/"><p id='accueil'> Accueil </p></a>
+        <p id="barre"> | </p>
+        <a id='navasection' href="/photos"><p id="photos"> Toutes les photos </i></p></a>
 </nav>
     
     <main>
