@@ -34,11 +34,6 @@ class Photoscontroller extends Controller
        }
             return view("detailalbum", compact("albums","phots", "tags"));
     }
-
-    function tags(){
-        $tags = DB::select("SELECT  tags.* FROM photos JOIN possede_tag ON photos.id = possede_tag.photo_id JOIN tags ON possede_tag.tag_id = tags.id WHERE albums.id = ?", [$id]); 
-        return view("detailsalbum", ["tags" => $tags]);
-    }
     
    
 
@@ -49,7 +44,6 @@ class Photoscontroller extends Controller
     }
     function apropos(){
         return redirect('/contact');
-    
     
     }
 
