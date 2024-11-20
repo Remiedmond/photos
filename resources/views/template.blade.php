@@ -10,7 +10,7 @@
 	<body>
 	<nav class="navigation">
         <a id='navaaccueil' href="/"><p id='accueil'> Accueil<i class='bx bx-home'alt="Accueil"></i></p></a>
-        <a id='navasection' href="/photos"><p> Toutes les photos</i></p></a>
+        <a id='navasection' href="/photos"><p id="photos"> Toutes les photos</i></p></a>
 </nav>
     
     <main>
