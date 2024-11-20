@@ -14,6 +14,8 @@
         <a id='navaaccueil' href="/"><p id='accueil'> Accueil </p></a>
         <p id="barre"> | </p>
         <a id='navasection' href="/photos"><p id="photos"> Toutes les photos </i></p></a>
+        <p id="barre"> | </p>
+        <a id="navacontact" href="/contact"><p id="contact"> Contactez-nous </p></a>
 </nav>
     
     <main>
