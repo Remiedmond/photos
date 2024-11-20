@@ -53,6 +53,18 @@ body {
     opacity: 65%;
 }
 
+#navacontact {
+    text-decoration: none;
+    font-weight: bolder;
+    color: #210b5f;
+    margin-right: 3%;
+}
+
+#navacontact:hover {
+    color: #e94200;
+    opacity: 65%;
+}
+
 
 h1 {
     font-size: 50px;
