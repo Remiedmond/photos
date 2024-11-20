@@ -46,19 +46,21 @@
         <h1>Les photos</h1>
         <br> 
 
-        @foreach($details as $detail)
-            <h2>{{ $detail->titre }}</h2>
-            <p>Note : {{ $detail->note }} / 5</p>
-            <img 
-                src="{{ $detail->url }}" 
-                alt="{{ $detail->titre }}" 
-                style="max-width:300px; height:auto; cursor:pointer;" 
-                onclick="openModal('{{ $detail->url }}')">
-            <br>
-    @foreach($tags as $tag)
-        #{{ $tag->nom }}
-    @endforeach
+        @foreach($phots as $photo)
+    <h2>{{ $photo->titre }}</h2>
+    <p>Note : {{ $photo->note }} / 5</p>
+    <img 
+        src="{{ $photo->url }}" 
+        alt="{{ $photo->titre }}" 
+        style="max-width:300px; height:auto; cursor:pointer;" 
+        onclick="openModal('{{ $photo->url }}')">
+    <br>
+    @if(isset($tags[$photo->id]))
+        @foreach($tags[$photo->id] as $tag)
+            #{{ $tag->nom }}
         @endforeach
+    @endif
+@endforeach
 
         
         <div id="imageModal" class="modal">
