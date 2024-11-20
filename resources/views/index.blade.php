@@ -3,11 +3,18 @@
 <DOCTYPE html>
      <html>
           <body>
-          <h1> Les albums des photos</h1> 
+          <h1> Nos albums des photos</h1> 
 
-@foreach($albums as $album)
-<a href="/albums/{{ $album->id}}">{{$album->titre}} </br> 
+@php
+    $titres = ['Été','Hiver'];
+@endphp
+
+@foreach($albums as $index => $album)
+    <a href="/albums/{{ $album->id }}">
+        {{ $titres[$index] ?? $album->titre }}
+    </a><br>
 @endforeach
+
 </body>
 </html>
    

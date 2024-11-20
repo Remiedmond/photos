@@ -4,6 +4,7 @@
 	<meta charset="UTF-8">
 	<title>Titre de la page</title>
 	<link href="/styles/style.css" rel="stylesheet">
+    <link href="/styles/script.js" rel="stylesheet">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 	</head>
 	<body>
