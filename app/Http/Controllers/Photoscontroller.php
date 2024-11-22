@@ -34,7 +34,16 @@ class Photoscontroller extends Controller
        }
             return view("detailalbum", compact("albums","phots", "tags"));
     }
+
+    function photosnotecroissante(){
+        $notecroissante = DB::SELECT("SELECT id, titre, url, note, album_id FROM albums ORDER BY note DESC");
+        return view("photos", ["notecroissante" => $notecroissante]);
+    }
     
+    function photostitrecroissant(){
+        $titrecroissant = DB::SELECT("SELECT id, titre, url, note, album_id FROM albums ORDER BY titre ASC");
+        return view("photos", ["titrecroissant" => $titrecroissant]);
+    }
    
 
     function contact(){
@@ -42,6 +51,8 @@ class Photoscontroller extends Controller
     
     
     }
+
+
     function apropos(){
         return redirect('/contact');
     
