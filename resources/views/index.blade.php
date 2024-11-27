@@ -6,8 +6,6 @@
 
             <div class="pageaccueil">
 
-                <img src='/img/picture.jpg' id='picture'>
-
                 <h1 id="titreAlbum"> Nos albums des photos</h1> 
 
     @php
