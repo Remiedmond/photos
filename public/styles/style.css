@@ -73,7 +73,7 @@ body {
     font-weight: bolder;
     color: #210b5f;
     margin-right: 3%;
-    /*margin-top: 1.9%;*/
+    margin-top: 1.9%;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
@@ -87,7 +87,7 @@ body {
     font-weight: bolder;
     color: #210b5f;
     margin-right: 3%;
-    /*margin-top: 1.9%;*/
+    margin-top: 1.9%;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
@@ -142,6 +142,10 @@ body {
 
 #formulaire {
     margin-top: 3%;
+}
+
+#rememberMe {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 
