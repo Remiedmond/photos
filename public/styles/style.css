@@ -73,7 +73,7 @@ body {
     font-weight: bolder;
     color: #210b5f;
     margin-right: 3%;
-    margin-top: 1.9%;
+    /*margin-top: 1.9%;*/
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
@@ -87,7 +87,7 @@ body {
     font-weight: bolder;
     color: #210b5f;
     margin-right: 3%;
-    margin-top: 1.9%;
+    /*margin-top: 1.9%;*/
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
@@ -112,6 +112,36 @@ body {
 
 #bouton:hover {
     background-color: #210b5f;
+}
+
+#dejaCompte {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#connectezVous {
+    text-decoration: none;
+    color: #f00;
+    font-weight: bold;
+}
+
+#connectezVous:hover {
+    color: #210b5f;
+}
+
+#case {
+    border: solid 0px;
+    margin: 1.2%;
+    border-radius: 25px;
+    padding: 10px 15px;
+}
+
+#case:hover {
+    border: solid 2px;
+    border-color: #210b5f;
+}
+
+#formulaire {
+    margin-top: 3%;
 }
 
 
