@@ -3,17 +3,18 @@
 namespace App\Http\Controllers;
 
 
+use App\Models\Photo;
 use Illuminate\Http\Request;
+
+
 use Illuminate\Support\Facades\DB;
-
-
 use function Laravel\Prompts\select;
+
 class Photoscontroller extends Controller
 {
     public function index(){
         $albums = DB::SELECT("SELECT * FROM albums");
-        return view("index", ["albums" => $albums]);
-    
+        return view("index", ["albums" => $albums]);    
     
     }
 
@@ -28,7 +29,8 @@ class Photoscontroller extends Controller
 
     function photos(){
         $photos = DB::SELECT("SELECT * FROM photos");
-        return view("photos", ["photos" => $photos]);
+        $albums = DB::SELECT("SELECT * FROM albums");
+        return view("photos", compact("photos","albums"));
     }
 
     function detailalbum($id) {
@@ -71,5 +73,33 @@ class Photoscontroller extends Controller
         return redirect('/contact');
     
     }
+
+
+
+    
+    public function ajoutphotos(Request $request){
+        $request->validate([
+            'titre' =>"required|min:3",
+            'image' =>"file|mimes:jpg,jpeg,bmp,png,webp",
+            'note' =>"required|numeric|min:0,max:5",
+            'album_id' =>"required",
+                
+        ]);
+        
+        $hashname =$request->file("image")->hashName();
+        $request->file("image")->storeAs("public/images",$hashname);
+        //dd($request->file("image"));
+
+        $photo=new Photo();
+        $photo->titre = $request->input('titre');
+        $photo->url = "/storage/images/$hashname";
+        $photo->note = $request->input('note');
+        $photo->album_id = $request->input('album_id');
+        $photo->save();  
+       
+
+        return redirect('/photos');
+    }
+    
 
 }

@@ -17,3 +17,4 @@ Route::get('/photos', [Photoscontroller::class, 'photos']);
 Route::get('/apropos', [Photoscontroller::class, 'apropos']);
 Route::get("/", [Photoscontroller::class, 'index']);
 Route::get("/albums/{id}", [Photoscontroller::class, 'detailalbum'])->where("id", "[0-9]+");
+Route::post('/photos/ajoutphotos', [Photoscontroller::class, 'ajoutphotos'])->middleware('auth');
