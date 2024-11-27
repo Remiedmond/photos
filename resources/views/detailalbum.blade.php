@@ -44,7 +44,13 @@
     </head>
     <body>
         <h1>Les photos</h1>
-        <br> 
+        @if(request()->input("ordre")=="tags")
+        @endif
+        <a href="?ordre=tags">Tri par titre</a>
+        <a href="?ordre=titre">Tri par titre</a>
+        <a href="?ordre=titre">Tri par titre</a>
+
+        </br> 
 
         @foreach($phots as $photo)
     <h2>{{ $photo->titre }}</h2>

@@ -17,6 +17,15 @@ class Photoscontroller extends Controller
     
     }
 
+    public function album(Request $request) {
+        if($request->input('ordre') == null) {
+            $album = Album::all();
+        } else {
+            $album = Album::all()->sortBy($request->input('ordre'));
+        }
+        return view("index", ["album" => $album]);
+    }
+
     function photos(){
         $photos = DB::SELECT("SELECT * FROM photos");
         return view("photos", ["photos" => $photos]);
@@ -35,9 +44,14 @@ class Photoscontroller extends Controller
             return view("detailalbum", compact("albums","phots", "tags"));
     }
 
-    function photosnotecroissante(){
-        $notecroissante = DB::SELECT("SELECT id, titre, url, note, album_id FROM albums ORDER BY note DESC");
-        return view("photos", ["notecroissante" => $notecroissante]);
+    public function photosnotecroissante(Request $request){
+        if($request->input('ordre') == null) {
+            $photosnotecroissante = Album::all();
+        } else {
+            $photosnotecroissante = Album::all()->sortBy($request->input('ordre'));
+        }
+       // $notecroissante = DB::SELECT("SELECT id, titre, url, note, album_id FROM albums ORDER BY note DESC");
+        return view("photos", ["photosnotecroissante" => $photosnotecroissante]);
     }
     
     function photostitrecroissant(){
