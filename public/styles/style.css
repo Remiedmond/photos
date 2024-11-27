@@ -25,6 +25,7 @@ body {
     font-weight: bolder;
     color: #210b5f;
     margin-right: 3%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 #navaaccueil:hover {
     color: #e94200;
@@ -46,6 +47,7 @@ body {
     font-weight: bolder;
     color: #210b5f;
     margin-right: 3%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 #navasection:hover {
@@ -58,6 +60,7 @@ body {
     font-weight: bolder;
     color: #210b5f;
     margin-right: 3%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 #navacontact:hover {
@@ -71,6 +74,7 @@ body {
     color: #210b5f;
     margin-right: 3%;
     margin-top: 1.9%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 #navaconnex:hover {
@@ -84,11 +88,30 @@ body {
     color: #210b5f;
     margin-right: 3%;
     margin-top: 1.9%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 #navainscri:hover{
     color: #e94200;
     opacity: 65%;
+}
+
+/*mise au propre de la page inscription*/
+
+#bouton {
+    background-color: #e94200;
+    color: white;
+    border-radius: 25px;
+    border: solid 0px;
+    padding-left: 2%;
+    padding: 0.6% 2%;
+    margin: 2%;
+    font-size: large;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#bouton:hover {
+    background-color: #210b5f;
 }
 
 
