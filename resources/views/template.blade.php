@@ -16,7 +16,20 @@
         <a id='navasection' href="/photos"><p id="photos"> Toutes les photos </i></p></a>
         <p id="barre"> | </p>
         <a id="navacontact" href="/contact"><p id="contact"> Contactez-nous </p></a>
-</nav>
+        <p id="barre"> | </p>
+        @auth
+        Bonjour {{Auth::user()->name}}
+        <a id="navalogout" href="{{route("logout")}}"
+           onclick="document.getElementById('logout').submit(); return false;">Logout</a>
+        <form id="logout" action="{{route("logout")}}" method="post">
+            @csrf
+        </form>
+        @else
+            <a id="navaconnex" href="{{route("login")}}">Connexion</a>
+            <p id="barre"> | </p>
+            <a id="navainscri" href="{{route("register")}}">inscription</a>
+        @endauth
+    </nav>
     
     <main>
     @yield("content")
