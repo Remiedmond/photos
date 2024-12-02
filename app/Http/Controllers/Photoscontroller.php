@@ -14,20 +14,18 @@ use function Laravel\Prompts\select;
 
 class Photoscontroller extends Controller
 {
-    public function index(){
-        $albums = DB::SELECT("SELECT * FROM albums");
+    public function index(Request $request){
+        $albums = Album::all();
+        if($request->input('ordre') == null) {
+            $albums = Album::all();
+        } else {
+            $albums = Album::all()->sortBy($request->input('ordre'));
+        }
         return view("index", ["albums" => $albums]);    
     
     }
 
-    public function album(Request $request) {
-        if($request->input('ordre') == null) {
-            $album = Album::all();
-        } else {
-            $album = Album::all()->sortBy($request->input('ordre'));
-        }
-        return view("index", ["album" => $album]);
-    }
+  
 
     function photos(){
         $photos = DB::SELECT("SELECT * FROM photos");

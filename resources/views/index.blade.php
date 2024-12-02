@@ -14,13 +14,11 @@
 </div>
 
                 
-    @php
-        $titres = ['Été','Hiver'];
-    @endphp
+    
 
-    @foreach($albums as $index => $album)
+    @foreach($albums as $album)
         <a href="/albums/{{ $album->id }}" id="saison">
-            {{ $titres[$index] ?? $album->titre }}
+            {{ $album->titre }}
         </a><br>
     @endforeach
 
