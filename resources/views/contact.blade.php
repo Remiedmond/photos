@@ -10,34 +10,34 @@
 </head>
 <body>
   
-      <h1>Contactez-nous</h1>
-      <p>Pour immortaliser vos moments, n'hésitez pas à nous contacter !</p>
+         <h1>Contactez-nous</h1>
+         <p class="textContact">Pour immortaliser vos moments, n'hésitez pas à nous contacter !</p>
    
 
    <main class="contact-form">
       <form action="#" method="POST">
          <div class="form-group">
             <label for="name">Votre nom :</label>
-            <input type="text" id="name" name="name" placeholder="Entrez votre nom" required>
+            <input id="case" type="text" id="name" name="name" placeholder="Entrez votre nom" required>
          </div>
          <div class="form-group">
             <label for="email">Votre email :</label>
-            <input type="email" id="email" name="email" placeholder="Entrez votre email" required>
+            <input id="case" type="email" id="email" name="email" placeholder="Entrez votre email" required>
          </div>
          <div class="form-group">
             <label for="message">Votre message :</label>
-            <textarea id="message" name="message" rows="6" placeholder="Dites-nous ce que vous avez en tête..." required></textarea>
+            <textarea id="case" name="message" rows="6" placeholder="Dites-nous ce que vous avez en tête..." required></textarea>
          </div>
          <div class="form-group">
             <label for="service">Type de projet :</label>
-            <select id="service" name="service" required>
+            <select id="bouton" name="service" required>
                <option value="portrait">Portrait</option>
                <option value="mariage">Mariage</option>
                <option value="événementiel">Événementiel</option>
                <option value="produit">Produit</option>
             </select>
          </div>
-         <button type="submit" class="btn-submit">Envoyer</button>
+         <button id="bouton" type="submit" class="btn-submit">Envoyer</button>
       </form>
    </main>
 
