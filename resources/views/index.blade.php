@@ -9,6 +9,7 @@
               
             <h1 id="titreAlbum">Nos albums de photos</h1>
 <div>
+    
     <a href="?ordre=creation">Trier par date de création</a> | 
     <a href="?ordre=titre">Trier par titre</a>
 </div>

@@ -7,9 +7,10 @@
 </br> 
 <div> 
    
-     <a href="photos?ordre=titre">Trier par titre</a> | 
-     <a href="photos?ordre=note">Trier par note</a> 
+     <a href="/photos?ordre=titre">Trier par titre</a> 
+     <a href="/photos?ordre=note">Trier par note</a> 
     </div>
+
 @foreach($photos as $photo)
 <h1 class="#">{{ $photo->titre}}</h1>
 <p class="#">note : {{ $photo->note}} / 5</p>
@@ -36,6 +37,9 @@
     <label for="note">Note :</label>
     <input type="number" id="note" value="note" name="note" required>
     
+    <label for="titre">Tags :</label>
+    <input type="text" id="tags" name="tags" placehorder="tag1,tag2...">
+
     <select name="album_id">
     <option></option>
     @foreach($albums as $album)

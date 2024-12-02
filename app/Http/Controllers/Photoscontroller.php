@@ -4,10 +4,11 @@ namespace App\Http\Controllers;
 
 
 use Carbon\Carbon;
+use App\Models\Tag;
 use App\Models\Album;
+
+
 use App\Models\Photo;
-
-
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use function Laravel\Prompts\select;
@@ -27,10 +28,16 @@ class Photoscontroller extends Controller
 
   
 
-    function photos(){
-        $photos = DB::SELECT("SELECT * FROM photos");
+    function photos(Request $request){
+        //$photos = DB::SELECT("SELECT * FROM photos");
         $albums = DB::SELECT("SELECT * FROM albums");
-        return view("photos", compact("photos","albums"));
+        //$photosnotecroissante = Photo::all();
+        if($request->input('ordre') == null) {
+            $photos= Photo::all();
+        } else {
+            $photos = Photo::all()->sortBy($request->input('ordre'));
+        }
+        return view("photos", compact("photos","albums",));
     }
 
     function detailalbum($id) {
@@ -48,27 +55,10 @@ class Photoscontroller extends Controller
 
 
 
-    public function  photosnotecroissante(Request $request) {
-        $ordre = $request->input('ordre');
-        
-        if ($ordre == null) {
-            $photosnotecroissante = Album::orderBy('creation', 'asc')->orderBy('titre', 'asc')->get();
-        } else {
-            if (in_array($ordre, ['creation', 'titre', 'note'])) {
-                $photosnotecroissante = Album::orderBy($ordre, 'asc')->get();
-            } else {
-                $photosnotecroissante = Album::orderBy('creation', 'asc')->orderBy('titre', 'asc')->get();
-            }
-        }
-        return view("photos", ["photosnotecroissante" => $photosnotecroissante]);
-    }
+
     
-   
     
-    function photostitrecroissant(){
-        $titrecroissant = DB::SELECT("SELECT id, titre, url, note, album_id FROM albums ORDER BY titre ASC");
-        return view("photos", ["titrecroissant" => $titrecroissant]);
-    }
+    
    
 
     function contact(){
@@ -82,8 +72,6 @@ class Photoscontroller extends Controller
         return redirect('/contact');
     
     }
-
-
 
     
     public function ajoutphotos(Request $request){
@@ -102,7 +90,19 @@ class Photoscontroller extends Controller
         $photo->url = "/storage/images/$hashname";
         $photo->note = $request->input('note');
         $photo->album_id = $request->input('album_id');
-        $photo->save();  
+        $photo->save(); 
+        
+        $tags =explode(",",$request->input('tags'));
+        foreach($tags as $tag){
+            $tag = trim($tag);
+            $untag= Tag::where('nom', $tag)->first();
+            if($untag == null){
+                $untag= new Tag();
+                $untag ->nom = $tag;
+                $untag->save();
+            }
+            $photo->tags()->attach($untag->id);
+        }
        
 
         return redirect('/photos');
