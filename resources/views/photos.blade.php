@@ -5,9 +5,11 @@
           <body>
           <h1> Toutes les photos </h1>
 </br> 
-<a href="?ordre=note">Trier par note</a>
-<a href="?ordre=titre">Trier par titre</a>
-
+<div> 
+   
+     <a href="photos?ordre=titre">Trier par titre</a> | 
+     <a href="photos?ordre=note">Trier par note</a> 
+    </div>
 @foreach($photos as $photo)
 <h1 class="#">{{ $photo->titre}}</h1>
 <p class="#">note : {{ $photo->note}} / 5</p>
@@ -29,7 +31,7 @@
     <input type="text" id="titre" value="{{old('titre')}}" name="titre" required>
     
     <label for="image">Image :</label>
-    <input type="file" id="url" name="url" required>
+    <input type="file" id="image" name="image" required>
     
     <label for="note">Note :</label>
     <input type="number" id="note" value="note" name="note" required>

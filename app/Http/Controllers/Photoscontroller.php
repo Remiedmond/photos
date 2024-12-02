@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 
+use Carbon\Carbon;
+use App\Models\Album;
 use App\Models\Photo;
+
+
 use Illuminate\Http\Request;
-
-
 use Illuminate\Support\Facades\DB;
 use function Laravel\Prompts\select;
 
@@ -46,15 +48,24 @@ class Photoscontroller extends Controller
             return view("detailalbum", compact("albums","phots", "tags"));
     }
 
-    public function photosnotecroissante(Request $request){
-        if($request->input('ordre') == null) {
-            $photosnotecroissante = Album::all();
+
+
+    public function  photosnotecroissante(Request $request) {
+        $ordre = $request->input('ordre');
+        
+        if ($ordre == null) {
+            $photosnotecroissante = Album::orderBy('creation', 'asc')->orderBy('titre', 'asc')->get();
         } else {
-            $photosnotecroissante = Album::all()->sortBy($request->input('ordre'));
+            if (in_array($ordre, ['creation', 'titre', 'note'])) {
+                $photosnotecroissante = Album::orderBy($ordre, 'asc')->get();
+            } else {
+                $photosnotecroissante = Album::orderBy('creation', 'asc')->orderBy('titre', 'asc')->get();
+            }
         }
-       // $notecroissante = DB::SELECT("SELECT id, titre, url, note, album_id FROM albums ORDER BY note DESC");
         return view("photos", ["photosnotecroissante" => $photosnotecroissante]);
     }
+    
+   
     
     function photostitrecroissant(){
         $titrecroissant = DB::SELECT("SELECT id, titre, url, note, album_id FROM albums ORDER BY titre ASC");
@@ -86,10 +97,8 @@ class Photoscontroller extends Controller
                 
         ]);
         
-        $hashname =$request->file("image")->hashName();
+        $hashname =$request->file("image")->hashname();
         $request->file("image")->storeAs("public/images",$hashname);
-        //dd($request->file("image"));
-
         $photo=new Photo();
         $photo->titre = $request->input('titre');
         $photo->url = "/storage/images/$hashname";
@@ -100,6 +109,23 @@ class Photoscontroller extends Controller
 
         return redirect('/photos');
     }
+
+    public function ajoutalbum(Request $request)
+{
+    $request->validate([
+        'titre' => "required|min:3",
+        'creation' => "required",
+    ]);
+
+    $album = new Album();
+    $album->titre = $request->input('titre');
+    $album->creation =  $request->input('creation');
+   
+
+    $album->save();
+
+    return redirect('/');
+}
     
 
 }

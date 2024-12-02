@@ -46,9 +46,8 @@
         <h1>Les photos</h1>
         @if(request()->input("ordre")=="tags")
         @endif
-        <a href="?ordre=tags">Tri par titre</a>
         <a href="?ordre=titre">Tri par titre</a>
-        <a href="?ordre=titre">Tri par titre</a>
+        <a href="?ordre=creation">Tri par creation</a>
 
         </br> 
 
