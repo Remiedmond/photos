@@ -27,7 +27,13 @@ class Photoscontroller extends Controller
     
     }
 
-  
+function supprimerAlbum($AlbumId) {
+    $album = Album::findOrFail($AlbumId);
+    if($album->user_id != Auth::id())
+        abort(404);    
+    Album::destroy($AlbumId); // Suppression de l'album avec l'ID donné
+        return redirect()->back()->with('success', 'Album supprimé avec succès.');
+}  
 
     function photos(Request $request){
         $albums = DB::SELECT("SELECT * FROM albums");

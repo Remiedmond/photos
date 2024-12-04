@@ -7,10 +7,10 @@
           <p id = "texte" > Voici un formulaire pour ajouter des photos </p>
 <!-- /resources/views/post/create.blade.php -->
  
-<h1>Create Post</h1>
+
 @include("error")
 
- 
+ @auth
 <!-- Create Post Form -->
 <form action="photos/ajoutphotos" method="POST" enctype="multipart/form-data">
     @csrf
@@ -37,6 +37,8 @@
     </br>
     <button type="submit" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir ajouter cette photo ?')">Ajouter</button>
 </form>
+@endauth
+
 
           <h1 id = "toutPhoto" > Toutes les photos </h1>
 </br> 
@@ -52,10 +54,12 @@
         <h1>{{ $photo->titre }}</h1>
         <p>Note : {{ $photo->note }} / 5</p>
         <img class="maxwdi" src="{{ $photo->url }}">
+        @auth
         <form action="photos" method="GET">
                         <input type="hidden" name="delete_id" value="{{ $photo->id }}">
                         <button type="submit" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette photo ?')">Supprimer</button>
                     </form>
+        @endauth
     </div>
     
     @endforeach
