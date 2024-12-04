@@ -29,13 +29,17 @@ class Photoscontroller extends Controller
   
 
     function photos(Request $request){
-        //$photos = DB::SELECT("SELECT * FROM photos");
         $albums = DB::SELECT("SELECT * FROM albums");
-        //$photosnotecroissante = Photo::all();
         if($request->input('ordre') == null) {
             $photos= Photo::all();
         } else {
             $photos = Photo::all()->sortBy($request->input('ordre'));
+        }
+        // Vérification pour supprimer une photo
+        if ($request->has('delete_id')) {
+            $photoId = $request->input('delete_id');
+            Photo::destroy($photoId);
+            return redirect()->back()->with('success', 'Photo supprimée avec succès.');
         }
         return view("photos", compact("photos","albums",));
     }

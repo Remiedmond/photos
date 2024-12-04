@@ -3,22 +3,8 @@
 <DOCTYPE html>
      <html>
           <body>
-          <h1> Toutes les photos </h1>
-</br> 
-<div> 
-   
-     <a href="/photos?ordre=titre">Trier par titre</a> 
-     <a href="/photos?ordre=note">Trier par note</a> 
-    </div>
 
-@foreach($photos as $photo)
-<h1 class="#">{{ $photo->titre}}</h1>
-<p class="#">note : {{ $photo->note}} / 5</p>
-<img src="{{ $photo->url}}">
-</br>
-
-@endforeach
-<p> Voici un formulaire pour ajouter des photos </p>
+          <p> Voici un formulaire pour ajouter des photos </p>
 <!-- /resources/views/post/create.blade.php -->
  
 <h1>Create Post</h1>
@@ -49,30 +35,62 @@
     </br>
     
     </br>
-    <input type="submit" value="Valider">
-
-
-
-<!--
-    <label for="titre">Titre :</label>
-    <input type="text" id="titre" name="titre" required>
-    
-    <label for="image">Image :</label>
-    <input type="file" id="image" name="image" accept="image/*" required>
-    
-    <label for="annee">Date de Sortie :</label>
-    <input type="number" id="annee" name="annee" required>
-    
-    <label for="nbSpectateur">Nombre de Spectateurs :</label>
-    <input type="number" id="nbSpectateur" name="nbSpectateur" required>
-    
-    <button type="submit">Ajouter</button> -->
+    <button type="submit" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir ajouter cette photo ?')">Ajouter</button>
 </form>
 
+          <h1> Toutes les photos </h1>
+</br> 
+<div> 
+   
+     <a href="/photos?ordre=titre">Trier par titre</a> 
+     <a href="/photos?ordre=note">Trier par note</a> 
+    </div>
 
-
+<div class="coteacote">
+    @foreach($photos as $photo)
+    <div>
+        <h1>{{ $photo->titre }}</h1>
+        <p>Note : {{ $photo->note }} / 5</p>
+        <img class="maxwdi" src="{{ $photo->url }}">
+        <form action="photos" method="GET">
+                        <input type="hidden" name="delete_id" value="{{ $photo->id }}">
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette photo ?')">Supprimer</button>
+                    </form>
+    </div>
+    
+    @endforeach
+    
+</div>
 
 <style>
+.maxwdi {
+    max-width: 600px;
+    min-width: 600px;
+    height: auto;
+    object-fit:cover;
+}
+
+.coteacote {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Deux colonnes égales */
+  margin-bottom: 20px;
+  gap:20px;
+  width: 100%;
+}
+
+.coteacote div {
+  padding: 10px;
+  border: 1px solid #ccc;
+    
+}
+
+h1, p {
+  margin: 0 0 10px;
+}
+
+
+
+
  label {
             display: block;
             margin-top: 1rem;

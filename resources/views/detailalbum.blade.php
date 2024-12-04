@@ -51,21 +51,27 @@
 
         </br> 
 
-        @foreach($phots as $photo)
-    <h2>{{ $photo->titre }}</h2>
-    <p>Note : {{ $photo->note }} / 5</p>
-    <img 
-        src="{{ $photo->url }}" 
-        alt="{{ $photo->titre }}" 
-        style="max-width:300px; height:auto; cursor:pointer;" 
-        onclick="openModal('{{ $photo->url }}')">
-    <br>
-    @if(isset($tags[$photo->id]))
-        @foreach($tags[$photo->id] as $tag)
-            #{{ $tag->nom }}
-        @endforeach
-    @endif
-@endforeach
+       @if($phots==null)
+    <p>Il n'y a aucune photos dans cet album.</p>
+@else
+    @foreach($phots as $photo)
+        <h2>{{ $photo->titre }}</h2>
+        <p>Note : {{ $photo->note }} / 5</p>
+        <img 
+            src="{{ $photo->url }}" 
+            alt="{{ $photo->titre }}" 
+            style="max-width:300px; height:auto; cursor:pointer;" 
+            onclick="openModal('{{ $photo->url }}')">
+        <br>
+
+        @if(isset($tags[$photo->id]))
+            @foreach($tags[$photo->id] as $tag)
+                #{{ $tag->nom }}
+            @endforeach
+        @endif
+    @endforeach
+@endif
+
 
         
         <div id="imageModal" class="modal">
