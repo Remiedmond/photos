@@ -13,9 +13,10 @@ Route::fallback(function() {
 });
 
 Route::get('/contact', [Photoscontroller::class, 'Contact']);
-Route::get('/photos', [Photoscontroller::class, 'photos'])->middleware('auth');
+Route::get('/photos', [Photoscontroller::class, 'photos']);
 Route::get('/apropos', [Photoscontroller::class, 'apropos']);
 Route::get("/", [Photoscontroller::class, 'index']);
 Route::get("/albums/{id}", [Photoscontroller::class, 'detailalbum'])->where("id", "[0-9]+");
+Route::post("/albums/supprimer/{id}", [Photoscontroller::class, 'supprimerAlbum'])->where("id", "[0-9]+")->middleware('auth');
 Route::post('/photos/ajoutphotos', [Photoscontroller::class, 'ajoutphotos'])->middleware('auth');
 Route::post('/photos/ajoutalbum', [Photoscontroller::class, 'ajoutalbum'])->middleware('auth');
