@@ -38,23 +38,6 @@
     <label for="date">Date :</label>
     <input type="date" id="creation" name="creation" required>
     <input type="submit" value="Valider">
-
-
-
-<!--
-    <label for="titre">Titre :</label>
-    <input type="text" id="titre" name="titre" required>
-    
-    <label for="image">Image :</label>
-    <input type="file" id="image" name="image" accept="image/*" required>
-    
-    <label for="annee">Date de Sortie :</label>
-    <input type="number" id="annee" name="annee" required>
-    
-    <label for="nbSpectateur">Nombre de Spectateurs :</label>
-    <input type="number" id="nbSpectateur" name="nbSpectateur" required>
-    
-    <button type="submit">Ajouter</button> -->
 </form>
 
 

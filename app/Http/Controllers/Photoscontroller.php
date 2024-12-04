@@ -12,6 +12,7 @@ use App\Models\Photo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use function Laravel\Prompts\select;
+use Illuminate\Support\Facades\Auth;
 
 class Photoscontroller extends Controller
 {
@@ -122,7 +123,8 @@ class Photoscontroller extends Controller
     $album = new Album();
     $album->titre = $request->input('titre');
     $album->creation =  $request->input('creation');
-   
+    $album->user_id = Auth::id();
+
 
     $album->save();
 
