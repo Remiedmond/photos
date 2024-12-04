@@ -8,22 +8,23 @@
 
               
             <h1 id="titreAlbum">Nos albums de photos</h1>
-<div>
+<div class = "trie" >
     
-    <a href="?ordre=creation">Trier par date de création</a> | 
-    <a href="?ordre=titre">Trier par titre</a>
+    <a href="?ordre=creation" id = "link" >Trier par date de création</a> | 
+    <a href="?ordre=titre" id = "link" >Trier par titre</a>
 </div>
 
                 
     
-
+<div class ="albums" >
     @foreach($albums as $album)
         <a href="/albums/{{ $album->id }}" id="saison">
             {{ $album->titre }}
         </a><br>
     @endforeach
+</div>
 
-    <p> Voici un formulaire pour ajouter des albums </p>
+    <p id = "texte" > Voici un formulaire pour ajouter des albums </p>
 
 
 @include("error")
@@ -33,11 +34,11 @@
 <form action="photos/ajoutalbum " method="POST" enctype="multipart/form-data">
     @csrf
     <label for="titre">Titre :</label>
-    <input type="text" id="titre" value="{{old('titre')}}" name="titre" required>
+    <input type="text" id="case" value="{{old('titre')}}" name="titre" required>
     
     <label for="date">Date :</label>
-    <input type="date" id="creation" name="creation" required>
-    <input type="submit" value="Valider">
+    <input type="date" id="case" name="creation" required>
+    <input type="submit" value="Valider" id = "bouton" >
 </form>
 
 

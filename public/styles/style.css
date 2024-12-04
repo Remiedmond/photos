@@ -231,9 +231,54 @@ h1 {
     padding: 2%;
 }
 
+/*Page d'accueil (index)*/
 
+#link {
+    text-decoration: none;
+    padding: 1%;
+    color: #f6f6f0;
+    background-color: #efe035;
+    border-radius: 25px;
+}
 
-/*code de rémi*/
+#link:hover {
+    background-color: #121213;
+}
+
+#saison {
+    text-decoration: none;
+    color: #f6f6f0;
+    background-color: #efe035;
+    padding: 15px;
+    border-radius: 25px;
+    margin-right: 2%;
+}
+
+#saison:hover {
+    background-color: #121213;
+}
+
+.trie {
+    margin-bottom: 3%;
+}
+
+.albums {
+    display: flex;
+    justify-content: center;
+}
+
+/*Page détails albums*/
+
+#titrePhoto {
+    margin-top: 4%;
+}
+
+#hashtag {
+    color: cornflowerblue;
+    font-weight: bold;
+}
+
+/*code de base*/
 /*
 .acteurs {
     color: #8c5b07;

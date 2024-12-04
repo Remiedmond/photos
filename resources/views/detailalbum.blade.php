@@ -46,8 +46,8 @@
         <h1>Les photos</h1>
         @if(request()->input("ordre")=="tags")
         @endif
-        <a href="?ordre=titre">Tri par titre</a>
-        <a href="?ordre=creation">Tri par creation</a>
+        <a href="?ordre=titre" id = "link" >Tri par titre</a>
+        <a href="?ordre=creation" id = "link" >Tri par creation</a>
 
         </br> 
 
@@ -55,7 +55,7 @@
     <p>Il n'y a aucune photos dans cet album.</p>
 @else
     @foreach($phots as $photo)
-        <h2>{{ $photo->titre }}</h2>
+        <h2 id = "titrePhoto" >{{ $photo->titre }}</h2>
         <p>Note : {{ $photo->note }} / 5</p>
         <img 
             src="{{ $photo->url }}" 
@@ -64,11 +64,12 @@
             onclick="openModal('{{ $photo->url }}')">
         <br>
 
-        @if(isset($tags[$photo->id]))
+        <p id = "hashtag" >@if(isset($tags[$photo->id]))
             @foreach($tags[$photo->id] as $tag)
                 #{{ $tag->nom }}
             @endforeach
         @endif
+        </p>
     @endforeach
 @endif
 
