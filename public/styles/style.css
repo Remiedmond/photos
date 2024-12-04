@@ -129,6 +129,7 @@ body {
     margin: 2%;
     font-size: large;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-decoration: none;
 }
 
 #bouton:hover {
@@ -223,8 +224,14 @@ h1 {
 }
 
 #choixAlbum:hover{
-    color: #121213;
+    background-color: #121213;
 }
+
+#toutPhoto {
+    padding: 2%;
+}
+
+
 
 /*code de rémi*/
 /*

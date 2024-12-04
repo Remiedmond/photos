@@ -29,7 +29,7 @@
     <select name="album_id" id="choixAlbum">
     <option></option>
     @foreach($albums as $album)
-        <option value ="{{$album->id}}" >{{$album->titre}}</option>
+        <option value ="{{$album->id}}" id = "optionAlbum" >{{$album->titre}}</option>
     @endforeach
     </select>
     </br>
@@ -40,12 +40,12 @@
 @endauth
 
 
-          <h1> Toutes les photos </h1>
+          <h1 id = "toutPhoto" > Toutes les photos </h1>
 </br> 
 <div> 
    
-     <a href="/photos?ordre=titre">Trier par titre</a> 
-     <a href="/photos?ordre=note">Trier par note</a> 
+     <a href="/photos?ordre=titre" id = "bouton" >Trier par titre</a> 
+     <a href="/photos?ordre=note" id = "bouton" >Trier par note</a> 
     </div>
 
 <div class="coteacote">
@@ -80,6 +80,7 @@
   margin-bottom: 20px;
   gap:20px;
   width: 100%;
+  margin-top: 40px;
 }
 
 .coteacote div {
@@ -124,17 +125,18 @@ h1, p {
             width: 100%;
             padding: 0.7rem;
             margin-top: 1.5rem;
-            background-color: #4CAF50;
+            background-color: #efe035;
             color: #fff;
             border: none;
-            border-radius: 4px;
+            border-radius: 25px;
             font-size: 1rem;
             cursor: pointer;
             transition: background-color 0.3s ease;
+            font-weight: bold;
         }
 
         button[type="submit"]:hover {
-            background-color: #45a049;
+            background-color: #121213;
         }
 
         
