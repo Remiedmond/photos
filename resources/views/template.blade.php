@@ -9,7 +9,7 @@
 	</head>
 	<body>
 	<nav class="navigation">
-        <a id="navalogo" href="/"><p id="logo"> Focus</p></a>
+        <a id="navalogo" href="/"><p id="logo"> Focus &copy;</p></a>
         <p id="barre"> | </p>
         <a id='navaaccueil' href="/"><p id='accueil'> Accueil </p></a>
         <p id="barre"> | </p>
