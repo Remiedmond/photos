@@ -38,4 +38,8 @@
 
 </body>
 
+<footer class="footer">
+   <p>&copy; 2024 Création de Photos. Tous droits réservés.</p>
+</footer>
+
 </html>
