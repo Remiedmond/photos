@@ -4,7 +4,7 @@
      <html>
           <body>
 
-          <p> Voici un formulaire pour ajouter des photos </p>
+          <p id = "texte" > Voici un formulaire pour ajouter des photos </p>
 <!-- /resources/views/post/create.blade.php -->
  
 <h1>Create Post</h1>
@@ -15,21 +15,21 @@
 <form action="photos/ajoutphotos" method="POST" enctype="multipart/form-data">
     @csrf
     <label for="titre">Titre :</label>
-    <input type="text" id="titre" value="{{old('titre')}}" name="titre" required>
+    <input type="text" id="case" value="{{old('titre')}}" name="titre" required>
     
     <label for="image">Image :</label>
-    <input type="file" id="image" name="image" required>
+    <input type="file" id="case" name="image" required>
     
     <label for="note">Note :</label>
-    <input type="number" id="note" value="note" name="note" required>
+    <input type="number" id="case" value="note" name="note" required>
     
     <label for="titre">Tags :</label>
-    <input type="text" id="tags" name="tags" placehorder="tag1,tag2...">
+    <input type="text" id="case" name="tags" placehorder="tag1,tag2...">
 
-    <select name="album_id">
+    <select name="album_id" id="choixAlbum">
     <option></option>
     @foreach($albums as $album)
-        <option value ="{{$album->id}}">{{$album->titre}}</option>
+        <option value ="{{$album->id}}" >{{$album->titre}}</option>
     @endforeach
     </select>
     </br>
