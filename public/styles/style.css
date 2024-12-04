@@ -100,6 +100,13 @@ body {
     opacity: 65%;
 }
 
+#navalogout {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-decoration: none;
+    margin-left: 2%;
+    color: #efe035;
+    font-weight: bold;
+}
 /*mise au propre de la page inscription*/
 
 #bouton {
@@ -181,6 +188,9 @@ h1 {
     background-color: #121213;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: #f6f6f0;
+    bottom: 0;
+    padding: 2.5%;
+    margin-top: 5%;
 }
 
 /*code de rémi*/

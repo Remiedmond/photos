@@ -2,7 +2,7 @@
 <html>
 <head>
 	<meta charset="UTF-8">
-	<title>Focus sur nos photos</title>
+	<title>Focus &copy</title>
 	<link href="/styles/style.css" rel="stylesheet">
     <link href="/styles/script.js" rel="stylesheet">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
@@ -18,7 +18,7 @@
         <a id="navacontact" href="/contact"><p id="contact"> Contactez-nous </p></a>
         <p id="barre"> | </p>
         @auth
-        Bonjour {{Auth::user()->name}}
+        <p id="connecte">Bonjour {{Auth::user()->name}}</p>
         <a id="navalogout" href="{{route("logout")}}"
            onclick="document.getElementById('logout').submit(); return false;">Logout</a>
         <form id="logout" action="{{route("logout")}}" method="post">
@@ -37,5 +37,9 @@
     
 
 </body>
+
+<footer class="footer">
+   <p>&copy; 2024 Création de Photos. Tous droits réservés.</p>
+</footer>
 
 </html>
