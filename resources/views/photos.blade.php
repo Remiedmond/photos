@@ -11,7 +11,7 @@
 @include("error")
 
  @auth
-<!-- Create Post Form -->
+
 <form action="photos/ajoutphotos" method="POST" enctype="multipart/form-data" onsubmit="cleanTags()">
     @csrf
     <label for="titre">Titre :</label>
@@ -21,7 +21,8 @@
     <input type="file" id="case" name="image" required>
     
     <label for="note">Note :</label>
-    <input type="number" id="case" value="{{ old('note') }}" name="note" required>
+    <input type="number" id="case" value="{{ old('note') }}" name="note" required min="0" max="5" step="1">
+
     
     <label for="tags">Tags :</label>
     <input type="text" id="tags" name="tags" placeholder="tag1,tag2...">
