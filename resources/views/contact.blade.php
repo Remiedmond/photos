@@ -9,13 +9,21 @@
    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+@if (session('success'))
+            <div class="alert alert-success">
+               {{ session('success') }}
+            </div>
+         @endif
   
          <h1>Contactez-nous</h1>
+        
+
          <p class="textContact">Pour immortaliser vos moments, n'hésitez pas à nous contacter !</p>
    
 
    <main class="contact-form">
-      <form action="#" method="POST">
+      <form action="{{ route('contact.envoyer') }}" method="POST">
+         @csrf <!-- Ajoute le token CSRF nécessaire -->
          <div class="form-group">
             <label for="name">Votre nom :</label>
             <input id="case" type="text" id="name" name="name" placeholder="Entrez votre nom" required>

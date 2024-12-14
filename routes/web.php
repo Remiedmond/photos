@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\HTTP\Controllers\Photoscontroller;
+use App\Http\Controllers\ContactController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -20,3 +21,7 @@ Route::get("/albums/{id}", [Photoscontroller::class, 'detailalbum'])->where("id"
 Route::post("/albums/supprimer/{id}", [Photoscontroller::class, 'supprimerAlbum'])->where("id", "[0-9]+")->middleware('auth');
 Route::post('/photos/ajoutphotos', [Photoscontroller::class, 'ajoutphotos'])->middleware('auth');
 Route::post('/photos/ajoutalbum', [Photoscontroller::class, 'ajoutalbum'])->middleware('auth');
+Route::post("/photos/supprimer/{id}", [Photoscontroller::class, 'supprimerPhoto'])->where("id", "[0-9]+")->middleware('auth');
+
+
+Route::post('/contact', [ContactController::class, 'envoyerMessage'])->name('contact.envoyer');

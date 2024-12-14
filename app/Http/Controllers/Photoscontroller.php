@@ -6,9 +6,8 @@ namespace App\Http\Controllers;
 use Carbon\Carbon;
 use App\Models\Tag;
 use App\Models\Album;
-
-
 use App\Models\Photo;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use function Laravel\Prompts\select;
@@ -42,14 +41,17 @@ function supprimerAlbum($AlbumId) {
         } else {
             $photos = Photo::all()->sortBy($request->input('ordre'));
         }
-        // Vérification pour supprimer une photo
-        if ($request->has('delete_id')) {
-            $photoId = $request->input('delete_id');
-            Photo::destroy($photoId);
-            return redirect()->back()->with('success', 'Photo supprimée avec succès.');
-        }
         return view("photos", compact("photos","albums",));
     }
+
+    function supprimerPhoto($PhotoId) {
+        $photo = Photo::findOrFail($PhotoId);
+        if($photo->user_id != Auth::id())
+            abort(404);    
+            Photo::destroy($PhotoId); // Suppression de la photo avec l'ID donné
+            return redirect()->back()->with('success', 'La photo a été supprimée avec succès.');
+    }  
+
 
     function detailalbum($id) {
        $albums  = DB::select('SELECT * FROM albums WHERE id=?', [$id]);
@@ -63,14 +65,7 @@ function supprimerAlbum($AlbumId) {
        }
             return view("detailalbum", compact("albums","phots", "tags"));
     }
-
-
-
-
     
-    
-    
-   
 
     function contact(){
         return view('contact');
@@ -101,6 +96,7 @@ function supprimerAlbum($AlbumId) {
         $photo->url = "/storage/images/$hashname";
         $photo->note = $request->input('note');
         $photo->album_id = $request->input('album_id');
+        $photo->user_id = Auth::id();
         $photo->save(); 
         
         $tags =explode(",",$request->input('tags'));
@@ -130,8 +126,6 @@ function supprimerAlbum($AlbumId) {
     $album->titre = $request->input('titre');
     $album->creation =  $request->input('creation');
     $album->user_id = Auth::id();
-
-
     $album->save();
 
     return redirect('/');

@@ -21,13 +21,8 @@
         <a href="/albums/{{ $album->id }}" id="saison">
             {{ $album->titre }}
         </a><br>
-<<<<<<< HEAD
-    @endforeach
-</div>
-
-    <p id = "texte" > Voici un formulaire pour ajouter des albums </p>
-=======
         @auth
+        @if ($album->user_id == Auth::id())
         <form action="/albums/supprimer/{{ $album->id }}" method="POST">
             @csrf
     <input type="hidden" name="delete_id" value="">
@@ -35,6 +30,7 @@
         Supprimer
     </button>
 </form>
+@endif
 @endauth
 </br>
 @endforeach
@@ -43,8 +39,6 @@
 
 @auth
     <p> Voici un formulaire pour ajouter des albums </p>
->>>>>>> ea77ac93d41463f0f33407b0a24e62a8cabc2c27
-
 
 @include("error")
 

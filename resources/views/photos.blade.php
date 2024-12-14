@@ -12,31 +12,33 @@
 
  @auth
 <!-- Create Post Form -->
-<form action="photos/ajoutphotos" method="POST" enctype="multipart/form-data">
+<form action="photos/ajoutphotos" method="POST" enctype="multipart/form-data" onsubmit="cleanTags()">
     @csrf
     <label for="titre">Titre :</label>
-    <input type="text" id="case" value="{{old('titre')}}" name="titre" required>
+    <input type="text" id="case" value="{{ old('titre') }}" name="titre" required>
     
     <label for="image">Image :</label>
     <input type="file" id="case" name="image" required>
     
     <label for="note">Note :</label>
-    <input type="number" id="case" value="note" name="note" required>
+    <input type="number" id="case" value="{{ old('note') }}" name="note" required>
     
-    <label for="titre">Tags :</label>
-    <input type="text" id="case" name="tags" placehorder="tag1,tag2...">
-
+    <label for="tags">Tags :</label>
+    <input type="text" id="tags" name="tags" placeholder="tag1,tag2...">
+    
+    <label for="album_id">Choisissez un album :</label>
     <select name="album_id" id="choixAlbum">
-    <option></option>
-    @foreach($albums as $album)
-        <option value ="{{$album->id}}" id = "optionAlbum" >{{$album->titre}}</option>
-    @endforeach
+        <option value="">-- Sélectionner un album --</option>
+        @foreach($albums as $album)
+            <option value="{{ $album->id }}">{{ $album->titre }}</option>
+        @endforeach
     </select>
-    </br>
     
-    </br>
+    <br><br>
     <button type="submit" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir ajouter cette photo ?')">Ajouter</button>
 </form>
+
+
 @endauth
 
 
@@ -49,22 +51,37 @@
     </div>
 
 <div class="coteacote">
-    @foreach($photos as $photo)
+@foreach($photos as $photo)
     <div>
         <h1>{{ $photo->titre }}</h1>
         <p>Note : {{ $photo->note }} / 5</p>
-        <img class="maxwdi" src="{{ $photo->url }}">
+        <img class="maxwdi" src="{{ $photo->url }}" alt="Photo">
+
         @auth
-        <form action="photos" method="GET">
-                        <input type="hidden" name="delete_id" value="{{ $photo->id }}">
-                        <button type="submit" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette photo ?')">Supprimer</button>
-                    </form>
+            @if ($photo->user_id == Auth::id())
+                <form action="{{ url('/photos/supprimer/' . $photo->id) }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette photo ?')">
+                        Supprimer
+                    </button>
+                </form>
+            @endif
         @endauth
     </div>
-    
-    @endforeach
+@endforeach
+
     
 </div>
+
+
+
+<script>
+    function cleanTags() {
+        let tagsInput = document.getElementById('tags');
+        tagsInput.value = tagsInput.value.replace(/#/g, '').trim();
+    }
+</script>
+
 
 <style>
 .maxwdi {
@@ -140,7 +157,7 @@ h1, p {
         }
 
         
-    </style>
+</style>
 </body>
 </html>
    

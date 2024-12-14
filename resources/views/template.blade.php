@@ -39,7 +39,7 @@
 </body>
 
 <footer class="footer">
-   <p>&copy; Rémi Edgard & Valentin Lantoine. Tous droits réservés.</p>
+   <p>&copy; Rémi Edmond & Valentin Lantoine. Tous droits réservés.</p>
 </footer>
 
 </html>
