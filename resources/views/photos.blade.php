@@ -4,14 +4,12 @@
      <html>
           <body>
 
-          <p id = "texte" > Voici un formulaire pour ajouter des photos </p>
-<!-- /resources/views/post/create.blade.php -->
- 
+         
 
 @include("error")
 
  @auth
-
+ <p id = "texte" > Voici un formulaire pour ajouter des photos </p>
 <form action="photos/ajoutphotos" method="POST" enctype="multipart/form-data" onsubmit="cleanTags()">
     @csrf
     <label for="titre">Titre :</label>
