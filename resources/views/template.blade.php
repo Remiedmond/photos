@@ -2,6 +2,7 @@
 <html>
 <head>
 	<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Focus &copy</title>
 	<link href="/styles/style.css" rel="stylesheet">
     <link href="/styles/script.js" rel="stylesheet">
@@ -21,6 +22,7 @@
         <p id="barre"> | </p>
         <a id="navacontact" href="/contact"><p id="contact"> Contactez-nous </p></a>
         <p id="barre"> | </p>
+        <a id="navacontact" href="/recherche"><i class='bx bx-search'></i><p id="recherche"></a>
     </div>
     
     <div class="navdroite">

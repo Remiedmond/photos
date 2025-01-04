@@ -66,7 +66,7 @@
     </div>
     @endforeach
 </div>
-    
+
 
 <style>
 .coteacote {

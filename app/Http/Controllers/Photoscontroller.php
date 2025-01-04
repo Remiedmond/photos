@@ -63,18 +63,22 @@ function supprimerAlbum($AlbumId) {
     }  
 
 
-    function detailalbum($id) {
-       $albums  = DB::select('SELECT * FROM albums WHERE id=?', [$id]);
-       if(count($albums) == 0) 
-                    return view("404"); 
-       $albums = $albums[0];
-       $phots = DB::select("SELECT * FROM photos WHERE  album_id=?", [$id]);
-       $tags = [];
-       foreach($phots as $p){ 
-            $tags[$p->id] = DB::select("SELECT * FROM tags JOIN possede_tag ON possede_tag.tag_id = tags.id JOIN photos ON photos.id = possede_tag.photo_id  WHERE photos.id = ?", [$p->id]);
-       }
-            return view("detailalbum", compact("albums","phots", "tags"));
+    
+    function detailAlbum($id) {
+        $albums = DB::select('SELECT * FROM albums WHERE id = ?', [$id]);
+        if (empty($albums)) {
+            return view('404');
+        }
+        $album = $albums[0];
+        $photos = DB::select('SELECT * FROM photos WHERE album_id = ?', [$id]);
+        $tags = [];
+        foreach ($photos as $photo) {
+            $tags[$photo->id] = DB::select('SELECT tags.* FROM tags JOIN possede_tag ON possede_tag.tag_id = tags.id  WHERE possede_tag.photo_id = ?', [$photo->id]);
+        }
+    
+        return view('detailalbum', compact('album', 'photos', 'tags'));
     }
+    
     
 
     function contact(){
@@ -141,5 +145,36 @@ function supprimerAlbum($AlbumId) {
     return redirect('/');
 }
     
+
+function tags() {
+    $tags=(Tag::all());  // Je récupère l ensemble des tags
+    return view("tags", ["tags" => $tags]);  // Je les donne à la vue
+}
+
+    public function detailTag($id) {
+        $detailTag = DB::select("SELECT * FROM tags WHERE id = ?", [$id]);
+        if (empty($detailTag)) {
+            return view("404");
+        }
+        $detailTag = $detailTag[0];
+
+        $photos = DB::select("SELECT photos.* FROM photos JOIN possede_tag ON possede_tag.photo_id = photos.id WHERE possede_tag.tag_id = ?", [$id]);
+
+        $tags=(Tag::all());
+
+        return view('detailTag', compact('detailTag', 'tags', 'photos'));
+    }
+
+    function recherche(Request $request){
+        $albums = DB::SELECT("SELECT * FROM albums");
+        if($request->input('ordre') == null) {
+            $recherche= Photo::all();
+        } else {
+            $recherche = Photo::all()->sortBy($request->input('ordre'));
+        }
+        return view("recherche", compact("recherche","albums",));
+    }
+
+
 
 }

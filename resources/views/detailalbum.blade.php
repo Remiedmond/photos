@@ -6,7 +6,7 @@
 @endif
 
 
-@if($phots == null)
+@if($photos == null)
 <div class='homer'>
     <p>Il n'y a pas encore de photos </br> pour en ajouter </br> cliquez <a href="/mesphotos">ici</a></p>
     <img class="maxwdi" src="../../img/vide.gif" alt="Photo">
@@ -14,16 +14,16 @@
 @else
 <div class="carousel-container">
     <div class="carousel">
-        @foreach($phots as $photo)
+        @foreach($photos as $photo)
         <div class="carousel-item">
             <img id="photo" src="{{ $photo->url }}" alt="{{ $photo->titre }}" style="max-width:500px; min-width:500px; height:auto; cursor:pointer;">
             <h2 id="titrePhoto">{{ $photo->titre }}</h2>
             <p>Note : {{ $photo->note }} / 5</p>
             <p id="hashtag">
                 @if(isset($tags[$photo->id]))
-                    @foreach($tags[$photo->id] as $tag)
-                        #{{ $tag->nom }}
-                    @endforeach
+                @foreach($tags[$photo->id] as $tag)
+                    <a href="{{ route('detailTag', $tag->id) }}"> #{{ $tag->nom }}</a>
+                @endforeach
                 @endif
             </p>
         </div>
