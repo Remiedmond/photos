@@ -44,6 +44,16 @@ function supprimerAlbum($AlbumId) {
         return view("photos", compact("photos","albums",));
     }
 
+    function mesphotos(Request $request){
+        $albums = DB::SELECT("SELECT * FROM albums");
+        if($request->input('ordre') == null) {
+            $mesphotos= Photo::all();
+        } else {
+            $mesphotos = Photo::all()->sortBy($request->input('ordre'));
+        }
+        return view("mesphotos", compact("mesphotos","albums",));
+    }
+
     function supprimerPhoto($PhotoId) {
         $photo = Photo::findOrFail($PhotoId);
         if($photo->user_id != Auth::id())

@@ -9,27 +9,50 @@
 	</head>
 	<body>
 	<nav class="navigation">
-        <a id="navalogo" href="/"><p id="logo"> Focus &copy;</p></a>
+    <div class="navgauche">
+        <a id="navalogo" href="/"><p id="logo">Focus &copy;</p></a>
+    </div>
+    
+    <div class="navcentre">
         <p id="barre"> | </p>
         <a id='navaaccueil' href="/"><p id='accueil'> Accueil </p></a>
         <p id="barre"> | </p>
-        <a id='navasection' href="/photos"><p id="photos"> Toutes les photos </i></p></a>
+        <a id='navasection' href="/photos"><p id="photos"> Toutes les photos </p></a>
         <p id="barre"> | </p>
         <a id="navacontact" href="/contact"><p id="contact"> Contactez-nous </p></a>
         <p id="barre"> | </p>
+    </div>
+    
+    <div class="navdroite">
         @auth
-        <p id="connecte">Bonjour {{Auth::user()->name}}</p>
-        <a id="navalogout" href="{{route("logout")}}"
-           onclick="document.getElementById('logout').submit(); return false;">Logout</a>
-        <form id="logout" action="{{route("logout")}}" method="post">
-            @csrf
-        </form>
+            <p id="connecte">Bonjour <a class="red" href="/mesphotos">{{ Auth::user()->name }}</a></p>
+            <a id="navalogout" href="{{ route("logout") }}" onclick="document.getElementById('logout').submit(); return false;">Logout</a>
+            <form id="logout" action="{{ route("logout") }}" method="post">
+                @csrf
+            </form>
         @else
-            <a id="navaconnex" href="{{route("login")}}">Connexion</a>
+            <a id="navaconnex" href="{{ route("login") }}">Connexion</a>
             <p id="barre"> | </p>
-            <a id="navainscri" href="{{route("register")}}">inscription</a>
+            <a id="navainscri" href="{{ route("register") }}">Inscription</a>
         @endauth
-    </nav>
+    </div>
+
+    <!-- Menu Burger -->
+    <div class="menu-burger" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+</nav>
+
+<script>
+    // Fonction pour activer/désactiver l'affichage du menu
+    function toggleMenu() {
+        const nav = document.querySelector('.navigation');
+        nav.classList.toggle('active');
+    }
+</script>
+
     
     <main>
     @yield("content")

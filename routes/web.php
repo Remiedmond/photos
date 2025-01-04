@@ -22,6 +22,6 @@ Route::post("/albums/supprimer/{id}", [Photoscontroller::class, 'supprimerAlbum'
 Route::post('/photos/ajoutphotos', [Photoscontroller::class, 'ajoutphotos'])->middleware('auth');
 Route::post('/photos/ajoutalbum', [Photoscontroller::class, 'ajoutalbum'])->middleware('auth');
 Route::post("/photos/supprimer/{id}", [Photoscontroller::class, 'supprimerPhoto'])->where("id", "[0-9]+")->middleware('auth');
-
+Route::get('/mesphotos', [Photoscontroller::class, 'mesphotos'])->middleware('auth');
 
 Route::post('/contact', [ContactController::class, 'envoyerMessage'])->name('contact.envoyer');
